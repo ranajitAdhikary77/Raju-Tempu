@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>RAJU TEMPU | Transport Management</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">RT</div><div><b>RAJU TEMPU</b><small>TRANSPORT MANAGEMENT</small></div></div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="challans">▤ <span>Challans</span></button>
+      <button class="nav-item" data-page="payments">₹ <span>Payments</span></button>
+      <button class="nav-item" data-page="expenses">↗ <span>Expenses</span></button>
+      <button class="nav-item" data-page="parties">♙ <span>Customers & Vendors</span></button>
+      <button class="nav-item" data-page="reports">▥ <span>Reports</span></button>
+      <button class="nav-item" data-page="backup">☁ <span>Backup & Settings</span></button>
+    </nav>
+    <div class="side-foot"><span class="dot"></span> Local data mode <small>Records are saved on this device</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <div><div class="eyebrow">TRANSPORT OFFICE</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="offline-pill" id="connection">● Offline-ready</span><button class="primary" id="quickChallan">＋ New Challan</button></div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome"><div><h2>Business overview</h2><p>Your transport records at a glance.</p></div><div class="date-chip" id="today"></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total challan value</span><strong id="statRevenue">₹0.00</strong><small>Recorded transport charges</small></article>
+        <article class="stat-card"><span>Payments received</span><strong id="statReceived">₹0.00</strong><small>Customer receipts</small></article>
+        <article class="stat-card"><span>Customer outstanding</span><strong id="statDue">₹0.00</strong><small>Unpaid challan balance</small></article>
+        <article class="stat-card"><span>Business expenses</span><strong id="statExpense">₹0.00</strong><small>Recorded expense entries</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="panel"><div class="panel-head"><div><h3>Recent challans</h3><p>Latest transport records</p></div><button class="text-btn" data-go="challans">View all →</button></div><div id="recentChallans" class="table-wrap"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Payment summary</h3><p>Money received by method</p></div></div><div id="methodSummary" class="method-list"></div></article>
+      </div>
+      <div class="notice"><b>Important:</b> This version stores records on this device. Use Backup & Settings to export a backup regularly. Cloud synchronization between phones and computers is not yet activated.</div>
+    </section>
+
+    <section class="page" id="page-challans">
+      <div class="section-head"><div><h2>Challan register</h2><p>Create, search and print A4 transport challans.</p></div><button class="primary" id="addChallan">＋ Create challan</button></div>
+      <div class="panel">
+        <div class="toolbar"><input id="challanSearch" placeholder="Search challan, route, customer..."><button class="secondary" id="exportChallans">Export CSV</button></div>
+        <div id="challanTable" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-payments">
+      <div class="section-head"><div><h2>Payments</h2><p>Record customer receipts and vendor/business payments.</p></div><button class="primary" id="addPayment">＋ Add payment</button></div>
+      <div class="stats-grid compact">
+        <article class="stat-card"><span>Money received</span><strong id="payReceived">₹0.00</strong></article>
+        <article class="stat-card"><span>Money paid</span><strong id="payPaid">₹0.00</strong></article>
+        <article class="stat-card"><span>Net cash movement</span><strong id="payNet">₹0.00</strong></article>
+      </div>
+      <div class="panel"><div class="toolbar"><input id="paymentSearch" placeholder="Search payment, party or reference..."><select id="paymentTypeFilter"><option value="">All transactions</option><option>Money Received</option><option>Money Paid</option></select></div><div id="paymentTable" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-expenses">
+      <div class="section-head"><div><h2>Expense register</h2><p>Track operating costs separately from vendor bill settlements.</p></div><button class="primary" id="addExpense">＋ Add expense</button></div>
+      <div class="panel"><div class="toolbar"><input id="expenseSearch" placeholder="Search category, description..."></div><div id="expenseTable" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-parties">
+      <div class="section-head"><div><h2>Customers & vendors</h2><p>Maintain contact details and transaction history.</p></div><button class="primary" id="addParty">＋ Add party</button></div>
+      <div class="panel"><div class="toolbar"><input id="partySearch" placeholder="Search name, phone or address..."><select id="partyFilter"><option value="">All parties</option><option>Customer</option><option>Vendor</option><option>Both</option></select></div><div id="partyTable" class="table-wrap"></div></div>
+    </section>
+
+    <section class="page" id="page-reports">
+      <div class="section-head"><div><h2>Business reports</h2><p>Review income, expenses and outstanding balances.</p></div><button class="secondary" id="printReport">Print report</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Challan value</span><strong id="rRevenue">₹0.00</strong></article>
+        <article class="stat-card"><span>Receipts</span><strong id="rReceived">₹0.00</strong></article>
+        <article class="stat-card"><span>Payments made</span><strong id="rPaid">₹0.00</strong></article>
+        <article class="stat-card"><span>Expenses</span><strong id="rExpenses">₹0.00</strong></article>
+      </div>
+      <div class="report-grid">
+        <article class="panel"><h3>Outstanding challans</h3><div id="outstandingTable" class="table-wrap"></div></article>
+        <article class="panel"><h3>Payment methods</h3><div id="reportMethods" class="method-list"></div></article>
+      </div>
+      <div class="notice">This is an operational cash/transaction summary, not a statutory accounting or GST return. Confirm tax treatment with your accountant.</div>
+    </section>
+
+    <section class="page" id="page-backup">
+      <div class="section-head"><div><h2>Backup & settings</h2><p>Protect your business records and configure the challan header.</p></div></div>
+      <div class="settings-grid">
+        <article class="panel"><h3>Business details</h3><form id="settingsForm" class="form-grid"><label>Business name<input name="businessName" value="RAJU TEMPU" required></label><label>Phone<input name="phone" placeholder="Business phone"></label><label>Address<textarea name="address" rows="2" placeholder="Business address"></textarea></label><label>Challan prefix<input name="prefix" value="RT-" maxlength="8"></label><button class="primary" type="submit">Save settings</button></form></article>
+        <article class="panel"><h3>Backup & restore</h3><p class="muted">Download a complete JSON backup and keep it somewhere safe. Restore only a backup you trust.</p><div class="stack"><button class="primary" id="backupBtn">↓ Download full backup</button><label class="file-button">↑ Restore backup<input type="file" id="restoreFile" accept=".json,application/json"></label><button class="secondary" id="exportAllCsv">Export challans CSV</button></div><div class="notice small">Do not share backup files publicly. They may contain customer names, phone numbers and financial records.</div></article>
+        <article class="panel"><h3>Device information</h3><div class="info-row"><span>Storage</span><b>Browser database (IndexedDB)</b></div><div class="info-row"><span>Connection</span><b id="deviceConnection">Offline-ready</b></div><div class="info-row"><span>Challans saved</span><b id="countChallans">0</b></div><div class="info-row"><span>Payments saved</span><b id="countPayments">0</b></div><div class="info-row"><span>Expenses saved</span><b id="countExpenses">0</b></div></article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true"><div class="modal-head"><div><div class="eyebrow">RAJU TEMPU</div><h2 id="modalTitle">New entry</h2></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

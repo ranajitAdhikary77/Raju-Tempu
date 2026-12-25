@@ -1,0 +1,10 @@
+{
+  "name": "RAJU TEMPU Transport Management",
+  "short_name": "RAJU TEMPU",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#173b32",
+  "description": "Offline-first transport challan and accounts manager",
+  "icons": []
+}
